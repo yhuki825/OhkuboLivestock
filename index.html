@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="おおくぼ畜産 | 鹿児島県鹿屋市。畜産・削蹄・広告業を通じて地域の価値を高める。代表：大窪 翔太郎。">
+    <title>おおくぼ畜産 | 鹿児島県鹿屋市</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <style>
+        /* ========================================
+           基本設定
+        ======================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        .font-serif {
+            font-family: 'Shippori Mincho', serif;
+        }
+
+        /* ========================================
+           ヒーローセクション
+        ======================================== */
+        .hero-bg {
+            background-image:
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.55) 100%),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* ========================================
+           セクション背景（ドットパターン）
+        ======================================== */
+        .section-nature {
+            background-color: #fdfdfb;
+            background-image: radial-gradient(#d1d5db 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        /* ========================================
+           スクロールアニメーション
+        ======================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           ナビゲーション
+        ======================================== */
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: block;
+        }
+
+        /* ========================================
+           サービスカード ホバー効果
+        ======================================== */
+        .service-card {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ========================================
+           ボタン
+        ======================================== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #065f46;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            letter-spacing: 0.025em;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: #047857;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ========================================
+           Google Maps 埋め込み
+        ======================================== */
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- ========================================
+         ナビゲーション
+    ======================================== -->
+    <nav class="fixed w-full z-50 bg-white/85 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+            <!-- ロゴ -->
+            <a href="#" class="flex items-center gap-2 group" aria-label="おおくぼ畜産 トップへ">
+                <span class="text-2xl font-bold tracking-tight text-emerald-900 font-serif
+                             group-hover:text-emerald-700 transition-colors">
+                    おおくぼ畜産
+                </span>
+            </a>
+
+            <!-- デスクトップメニュー -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+                <a href="#about"    class="hover:text-emerald-700 transition-colors">私たちについて</a>
+                <a href="#services" class="hover:text-emerald-700 transition-colors">事業内容</a>
+                <a href="#profile"  class="hover:text-emerald-700 transition-colors">会社概要</a>
+            </div>
+
+            <!-- モバイル ハンバーガーボタン -->
+            <button id="menu-toggle"
+                    class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-stone-100 transition-colors"
+                    aria-label="メニューを開く"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu">
+                <i data-lucide="menu" class="w-6 h-6" id="menu-icon-open"></i>
+                <i data-lucide="x"    class="w-6 h-6 hidden" id="menu-icon-close"></i>
+            </button>
+        </div>
+
+        <!-- モバイルメニュー（展開時） -->
+        <div id="mobile-menu"
+             class="md:hidden bg-white/95 backdrop-blur-md border-t border-stone-200">
+            <div class="flex flex-col px-6 py-4 gap-4 text-sm font-medium text-gray-700">
+                <a href="#about"    class="py-2 hover:text-emerald-700 transition-colors" onclick="closeMobileMenu()">私たちについて</a>
+                <a href="#services" class="py-2 hover:text-emerald-700 transition-colors" onclick="closeMobileMenu()">事業内容</a>
+                <a href="#profile"  class="py-2 hover:text-emerald-700 transition-colors" onclick="closeMobileMenu()">会社概要</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         ヒーローセクション
+    ======================================== -->
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center hero-bg text-white overflow-hidden">
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <span class="inline-block mb-5 px-5 py-1.5 border border-white/50 rounded-full text-sm
+                         backdrop-blur-sm tracking-widest font-light">
+                鹿児島県 鹿屋市
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 font-serif leading-snug drop-shadow-lg">
+                大自然とともに、<br>
+                命を育み、価値を創る。
+            </h1>
+            <p class="text-lg md:text-xl opacity-90 leading-loose font-light">
+                畜産、削蹄、そして広告。<br>
+                伝統的な技術と新しい視点で、地域の未来を切り拓きます。
+            </p>
+            <div class="mt-12">
+                <a href="#about" class="btn-primary">
+                    詳しく見る
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 下部グラデーション -->
+        <div class="absolute bottom-0 left-0 right-0 h-24
+                    bg-gradient-to-t from-[#fdfdfb] to-transparent pointer-events-none"></div>
+    </section>
+
+    <!-- ========================================
+         私たちについて
+    ======================================== -->
+    <section id="about" class="py-28 px-6 section-nature">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12 reveal">
+
+                <!-- 画像 -->
+                <div class="w-full md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                         alt="牛のケアをする様子"
+                         class="rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]"
+                         loading="lazy">
+                </div>
+
+                <!-- テキスト -->
+                <div class="w-full md:w-1/2">
+                    <p class="text-emerald-700 text-sm font-medium tracking-widest mb-3 uppercase">About Us</p>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 font-serif text-emerald-900 leading-snug">
+                        足元から、<br>持続可能な畜産を。
+                    </h2>
+                    <p class="text-gray-600 leading-loose mb-6">
+                        鹿児島県鹿屋市、豊かな自然に囲まれたこの地で「おおくぼ畜産」は歩んでいます。
+                    </p>
+                    <p class="text-gray-600 leading-loose mb-8">
+                        家畜の健康を支える「削蹄」の技術、命と向き合う「畜産」、探究心を形にする「広告」。
+                        一見異なるこれらの事業は、すべて「地域の価値を高める」という一つの目的で繋がっています。
+                    </p>
+                    <div class="flex items-center gap-4 bg-white rounded-xl px-5 py-4 shadow-sm border border-stone-100">
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
+                            <i data-lucide="user" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 mb-0.5">代表者</p>
+                            <p class="font-bold text-lg text-gray-800">大窪 翔太郎</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         事業内容
+    ======================================== -->
+    <section id="services" class="py-28 px-6 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- セクションタイトル -->
+            <div class="text-center mb-16 reveal">
+                <p class="text-emerald-400 text-sm font-medium tracking-widest mb-3 uppercase">Services</p>
+                <h2 class="text-4xl font-bold font-serif mb-4">事業内容</h2>
+                <div class="w-16 h-0.5 bg-emerald-600 mx-auto"></div>
+            </div>
+
+            <!-- カードグリッド -->
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- 畜産 -->
+                <div class="service-card bg-stone-800 p-10 rounded-3xl border border-stone-700 group reveal">
+                    <div class="mb-6 inline-block p-4 bg-emerald-900/50 rounded-2xl text-emerald-400
+                                group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="beef" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-serif">畜産</h3>
+                    <p class="text-stone-400 leading-relaxed">
+                        鹿屋の澄んだ空気と水、豊かな大地で牛を育んでいます。
+                        ストレスの少ない環境づくりと徹底した健康管理により、
+                        良質な命の循環を目指します。
+                    </p>
+                </div>
+
+                <!-- 削蹄 -->
+                <div class="service-card bg-stone-800 p-10 rounded-3xl border border-stone-700 group reveal">
+                    <div class="mb-6 inline-block p-4 bg-emerald-900/50 rounded-2xl text-emerald-400
+                                group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="hammer" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-serif">削蹄</h3>
+                    <p class="text-stone-400 leading-relaxed">
+                        「健康は足元から」。家畜の歩行バランスを整える削蹄は、
+                        生産性向上と動物福祉に不可欠です。
+                        確かな技術で、一頭一頭丁寧に施術いたします。
+                    </p>
+                </div>
+
+                <!-- 広告業 -->
+                <div class="service-card bg-stone-800 p-10 rounded-3xl border border-stone-700 group reveal">
+                    <div class="mb-6 inline-block p-4 bg-emerald-900/50 rounded-2xl text-emerald-400
+                                group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="megaphone" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-serif">広告業</h3>
+                    <p class="text-stone-400 leading-relaxed">
+                        生産者の想い、地域の魅力を正しく市場に伝えるための
+                        プロモーションを提案。現場を知るからこそできる、
+                        心に響く表現を追求します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         会社概要
+    ======================================== -->
+    <section id="profile" class="py-28 px-6 bg-white">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="bg-stone-50 rounded-3xl p-8 md:p-12 shadow-sm border border-stone-100">
+
+                <!-- セクションタイトル -->
+                <div class="text-center mb-10">
+                    <p class="text-emerald-700 text-sm font-medium tracking-widest mb-3 uppercase">Company Profile</p>
+                    <h2 class="text-3xl font-bold font-serif text-emerald-900">会社概要</h2>
+                </div>
+
+                <!-- 概要テーブル -->
+                <div class="space-y-0 divide-y divide-stone-200 border-t border-stone-200">
+
+                    <div class="flex flex-col md:flex-row md:items-center py-5">
+                        <span class="w-36 shrink-0 text-sm font-bold text-gray-500 mb-1 md:mb-0">屋号</span>
+                        <span class="text-base text-gray-800">おおくぼ畜産</span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-center py-5">
+                        <span class="w-36 shrink-0 text-sm font-bold text-gray-500 mb-1 md:mb-0">代表者</span>
+                        <span class="text-base text-gray-800">大窪 翔太郎</span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-start py-5">
+                        <span class="w-36 shrink-0 text-sm font-bold text-gray-500 mb-1 md:mb-0">所在地</span>
+                        <address class="text-base text-gray-800 not-italic leading-relaxed">
+                            〒893-0051<br>
+                            鹿児島県鹿屋市今坂町10119-77
+                        </address>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-center py-5">
+                        <span class="w-36 shrink-0 text-sm font-bold text-gray-500 mb-1 md:mb-0">事業内容</span>
+                        <span class="text-base text-gray-800">畜産業、削蹄、広告業</span>
+                    </div>
+
+                </div>
+
+                <!-- Google Maps 埋め込み -->
+                <div class="mt-10 map-container rounded-2xl overflow-hidden shadow-md" style="height: 300px;">
+                    <iframe
+                        src="https://maps.google.com/maps?q=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E9%B9%BF%E5%B1%8B%E5%B8%82%E4%BB%8A%E5%9D%82%E7%94%BA10119-77&output=embed&hl=ja"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="おおくぼ畜産 所在地マップ">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         フッター
+    ======================================== -->
+    <footer class="bg-stone-900 text-stone-400 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+
+            <div class="font-serif text-xl font-bold text-white">
+                おおくぼ畜産
+            </div>
+
+            <nav class="flex gap-6 text-sm" aria-label="フッターナビゲーション">
+                <a href="#about"    class="hover:text-white transition-colors">私たちについて</a>
+                <a href="#services" class="hover:text-white transition-colors">事業内容</a>
+                <a href="#profile"  class="hover:text-white transition-colors">会社概要</a>
+            </nav>
+
+            <p class="text-xs text-stone-500">
+                &copy; 2025 OKUBO CHIKUSAN All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         JavaScript
+    ======================================== -->
+    <script>
+        // ----------------------------------------
+        // Lucide アイコン初期化
+        // ----------------------------------------
+        lucide.createIcons();
+
+        // ----------------------------------------
+        // モバイルメニュー開閉
+        // ----------------------------------------
+        const menuToggle  = document.getElementById('menu-toggle');
+        const mobileMenu  = document.getElementById('mobile-menu');
+        const iconOpen    = document.getElementById('menu-icon-open');
+        const iconClose   = document.getElementById('menu-icon-close');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            iconOpen.classList.toggle('hidden', isOpen);
+            iconClose.classList.toggle('hidden', !isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        // ----------------------------------------
+        // スクロールアニメーション（Intersection Observer）
+        // ----------------------------------------
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target); // 一度表示したら監視解除
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
